@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Psychology Tracker - AI-Powered Analysis</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <h1>Trading Psychology Tracker</h1>
+                </div>
+                <nav class="nav">
+                    <button class="nav-btn active" data-view="dashboard">
+                        <i class="fas fa-chart-line"></i> Dashboard
+                    </button>
+                    <button class="nav-btn" data-view="add-entry">
+                        <i class="fas fa-plus-circle"></i> New Entry
+                    </button>
+                    <button class="nav-btn" data-view="history">
+                        <i class="fas fa-history"></i> History
+                    </button>
+                    <button class="nav-btn" data-view="insights">
+                        <i class="fas fa-lightbulb"></i> AI Insights
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view active">
+                <div class="view-header">
+                    <h2><i class="fas fa-chart-line"></i> Performance Dashboard</h2>
+                    <p>Track your trading psychology patterns and emotional trends</p>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-entries">0</h3>
+                            <p>Total Entries</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="avg-confidence">0</h3>
+                            <p>Avg Confidence</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="avg-stress">0</h3>
+                            <p>Avg Stress Level</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="plan-adherence">0%</h3>
+                            <p>Plan Adherence</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-line"></i> Emotional Trends Over Time</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="emotional-trends-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-pie"></i> Emotion Distribution</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="emotion-distribution-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-bar"></i> Performance by Emotional State</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="performance-emotion-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-area"></i> Confidence vs Outcome</h3>
+                        <div class="chart-container" style="height: 300px;">
+                            <canvas id="confidence-outcome-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Entry View -->
+            <section id="add-entry-view" class="view">
+                <div class="view-header">
+                    <h2><i class="fas fa-plus-circle"></i> New Psychology Entry</h2>
+                    <p>Record your mental state before or after a trade</p>
+                </div>
+
+                <div class="form-card">
+                    <form id="entry-form">
+                        <!-- Entry Type Selection -->
+                        <div class="form-section">
+                            <h3>Entry Type</h3>
+                            <div class="entry-type-selector">
+                                <label class="entry-type-option">
+                                    <input type="radio" name="entry_type" value="pre_trade" checked>
+                                    <span class="entry-type-label">
+                                        <i class="fas fa-arrow-right"></i>
+                                        <strong>Pre-Trade</strong>
+                                        <small>Before entering position</small>
+                                    </span>
+                                </label>
+                                <label class="entry-type-option">
+                                    <input type="radio" name="entry_type" value="post_trade">
+                                    <span class="entry-type-label">
+                                        <i class="fas fa-flag-checkered"></i>
+                                        <strong>Post-Trade</strong>
+                                        <small>After closing position</small>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Basic Information -->
+                        <div class="form-section">
+                            <h3>Trade Details</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="trade_date">
+                                        <i class="fas fa-calendar"></i> Trade Date & Time
+                                    </label>
+                                    <input type="datetime-local" id="trade_date" name="trade_date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="symbol">
+                                        <i class="fas fa-chart-line"></i> Symbol/Ticker
+                                    </label>
+                                    <input type="text" id="symbol" name="symbol" placeholder="e.g., AAPL, EURUSD" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Emotional State -->
+                        <div class="form-section">
+                            <h3>Emotional State</h3>
+                            <div class="form-group">
+                                <label>
+                                    <i class="fas fa-heart"></i> Select Emotions (choose all that apply)
+                                </label>
+                                <div class="emotion-chips">
+                                    <label class="emotion-chip">
+                                        <input type="checkbox" name="emotions" value="confident">
+                                        <span>😎 Confident</span>
+                                    </label>
+                                    <label class="emotion-chip">
+                                        <input type="checkbox" name="emotions" value="anxious">
+                                        <span>😰 Anxious</span>
+                                    </label>
+                                    <label class="emotion-chip">
+                                        <input type="checkbox" name="emotions" value="fearful">
+                                        <span>😨 Fearful</span>
+                                    </label>
+                                    <label class="emotion-chip">
+                                        <input type="checkbox" name="emotions" value="greedy">
+                                        <span>🤑 Greedy</span>
+                                    </label>
+                                    <label class="emotion-chip">
+                                        <input type="checkbox" name="emotions" value="calm">
+                                        <span>😌 Calm</span>
+                                    </label>
+                                    <label class="emotion-chip">
+                                        <input type="checkbox" name="emotions" value="excited">
+                                        <span>🤩 Excited</span>
+                                    </label>
+                                    <label class="emotion-chip">
+                                        <input type="checkbox" name="emotions" value="frustrated">
+                                        <span>😤 Frustrated</span>
+                                    </label>
+                                    <label class="emotion-chip">
+                                        <input type="checkbox" name="emotions" value="focused">
+                                        <span>🎯 Focused</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="emotion_intensity">
+                                        <i class="fas fa-bolt"></i> Emotion Intensity
+                                        <span class="value-display" id="emotion-intensity-value">5</span>
+                                    </label>
+                                    <input type="range" id="emotion_intensity" name="emotion_intensity" min="1" max="10" value="5">
+                                    <div class="range-labels">
+                                        <span>Low</span>
+                                        <span>High</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mental Metrics -->
+                        <div class="form-section">
+                            <h3>Mental Metrics</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="confidence_level">
+                                        <i class="fas fa-shield-alt"></i> Confidence Level
+                                        <span class="value-display" id="confidence-value">5</span>
+                                    </label>
+                                    <input type="range" id="confidence_level" name="confidence_level" min="1" max="10" value="5">
+                                    <div class="range-labels">
+                                        <span>Low</span>
+                                        <span>High</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="stress_level">
+                                        <i class="fas fa-thermometer-half"></i> Stress Level
+                                        <span class="value-display" id="stress-value">5</span>
+                                    </label>
+                                    <input type="range" id="stress_level" name="stress_level" min="1" max="10" value="5">
+                                    <div class="range-labels">
+                                        <span>Low</span>
+                                        <span>High</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="sleep_quality">
+                                        <i class="fas fa-bed"></i> Sleep Quality (Last Night)
+                                        <span class="value-display" id="sleep-value">5</span>
+                                    </label>
+                                    <input type="range" id="sleep_quality" name="sleep_quality" min="1" max="10" value="5">
+                                    <div class="range-labels">
+                                        <span>Poor</span>
+                                        <span>Excellent</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Thoughts & Notes -->
+                        <div class="form-section">
+                            <h3>Thoughts & Mental State</h3>
+                            <div class="form-group">
+                                <label for="thoughts">
+                                    <i class="fas fa-comment-dots"></i> Detailed Thoughts
+                                </label>
+                                <textarea id="thoughts" name="thoughts" rows="4" placeholder="Describe your mental state, reasoning, concerns, or any thoughts..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Post-Trade Specific Fields -->
+                        <div class="form-section post-trade-only" style="display: none;">
+                            <h3>Post-Trade Analysis</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="trade_outcome">
+                                        <i class="fas fa-chart-line"></i> Trade Outcome
+                                    </label>
+                                    <select id="trade_outcome" name="trade_outcome">
+                                        <option value="">Select outcome...</option>
+                                        <option value="profit">Profit</option>
+                                        <option value="loss">Loss</option>
+                                        <option value="breakeven">Breakeven</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pnl_amount">
+                                        <i class="fas fa-dollar-sign"></i> P&L Amount ($)
+                                    </label>
+                                    <input type="number" id="pnl_amount" name="pnl_amount" step="0.01" placeholder="0.00">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="followed_plan" name="followed_plan">
+                                    <span><i class="fas fa-check-circle"></i> I followed my trading plan</span>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="lessons_learned">
+                                    <i class="fas fa-graduation-cap"></i> Lessons Learned
+                                </label>
+                                <textarea id="lessons_learned" name="lessons_learned" rows="4" placeholder="What did you learn from this trade?"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Pre-Trade Specific Field -->
+                        <div class="form-section pre-trade-only">
+                            <div class="form-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="followed_plan_pre" name="followed_plan" checked>
+                                    <span><i class="fas fa-check-circle"></i> I am following my trading plan</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Save Entry
+                            </button>
+                            <button type="reset" class="btn btn-secondary">
+                                <i class="fas fa-redo"></i> Reset Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- History View -->
+            <section id="history-view" class="view">
+                <div class="view-header">
+                    <h2><i class="fas fa-history"></i> Entry History</h2>
+                    <p>Review all your psychology entries</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-card">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label><i class="fas fa-filter"></i> Entry Type</label>
+                            <select id="filter-entry-type">
+                                <option value="">All</option>
+                                <option value="pre_trade">Pre-Trade</option>
+                                <option value="post_trade">Post-Trade</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label><i class="fas fa-chart-line"></i> Outcome</label>
+                            <select id="filter-outcome">
+                                <option value="">All</option>
+                                <option value="profit">Profit</option>
+                                <option value="loss">Loss</option>
+                                <option value="breakeven">Breakeven</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label><i class="fas fa-search"></i> Search Symbol</label>
+                            <input type="text" id="filter-symbol" placeholder="Search...">
+                        </div>
+                        <button class="btn btn-primary" id="apply-filters">
+                            <i class="fas fa-check"></i> Apply
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Entries List -->
+                <div id="entries-list" class="entries-grid">
+                    <!-- Entries will be loaded here -->
+                </div>
+
+                <div id="no-entries" class="empty-state" style="display: none;">
+                    <i class="fas fa-inbox"></i>
+                    <h3>No Entries Yet</h3>
+                    <p>Start tracking your trading psychology by adding your first entry</p>
+                    <button class="btn btn-primary" onclick="switchView('add-entry')">
+                        <i class="fas fa-plus"></i> Add First Entry
+                    </button>
+                </div>
+            </section>
+
+            <!-- Insights View -->
+            <section id="insights-view" class="view">
+                <div class="view-header">
+                    <h2><i class="fas fa-lightbulb"></i> AI-Powered Insights</h2>
+                    <p>Personalized recommendations based on your psychology patterns</p>
+                </div>
+
+                <div id="insights-content">
+                    <!-- AI Insights will be generated here -->
+                </div>
+
+                <div id="no-insights" class="empty-state">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Insights Coming Soon</h3>
+                    <p>Add at least 5 entries to get personalized AI insights and recommendations</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Entry Detail Modal -->
+    <div id="entry-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Entry Details</h2>
+                <button class="modal-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Entry details will be loaded here -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="delete-entry-btn">
+                    <i class="fas fa-trash"></i> Delete Entry
+                </button>
+                <button class="btn btn-secondary" onclick="closeModal()">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/insights.js"></script>
+</body>
+</html>
